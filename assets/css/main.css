@@ -1,55 +1,56 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 /* ============================================================
-   DESIGN TOKENS — "light IDE" default, "dark IDE" override
+   DESIGN TOKENS — "dark IDE" default, "light IDE" override
    ============================================================ */
-:root {
-  /* -- surfaces (light / paper) -- */
-  --paper: #eef3ec;          /* pale sage editor background */
-  --paper-alt: #e2ebde;      /* panel / card background */
-  --paper-raised: #ffffff;   /* elevated cards, code windows */
-  --line: rgba(16, 20, 14, 0.12);
-  --line-strong: rgba(16, 20, 14, 0.22);
-
-  /* -- ink (light) -- */
-  --ink: #10140f;
-  --ink-soft: #4c5a51;
-  --ink-faint: #7c8c81;
-
-  /* -- accents, lifted straight from the stack -- */
-  --red: #ff2d20;      /* laravel */
-  --red-dim: #c72217;
-  --green: #00c46f;    /* nuxt / vue territory, tuned for light bg contrast */
-  --green-dim: #00a35d;
-  --amber: #c98420;    /* "comment" color, tuned for light bg */
-  --blue: #2f6fb3;     /* sql / db accent */
-
-  --shadow: 0 1px 2px rgba(16,20,14,.04), 0 12px 32px -12px rgba(16,20,14,.16);
-  --radius: 14px;
-
-  color-scheme: light;
-}
-
+:root,
 html.dark {
+  /* -- surfaces (dark) -- */
   --paper: #0b0f0d;
   --paper-alt: #121712;
   --paper-raised: #151b15;
   --line: rgba(231, 239, 229, 0.12);
   --line-strong: rgba(231, 239, 229, 0.22);
 
+  /* -- ink (dark) -- */
   --ink: #eaf1e7;
   --ink-soft: #a3b3a8;
   --ink-faint: #66766c;
 
-  --red: #ff5245;
+  /* -- accents, lifted straight from the stack -- */
+  --red: #ff5245;      /* laravel */
   --red-dim: #ff2d20;
-  --green: #00dc82;
+  --green: #00dc82;    /* nuxt / vue territory */
   --green-dim: #00b96f;
-  --amber: #e8a33d;
-  --blue: #5b9bdb;
+  --amber: #e8a33d;    /* "comment" color */
+  --blue: #5b9bdb;     /* sql / db accent */
 
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 20px 48px -16px rgba(0,0,0,.6);
+  --radius: 14px;
+
   color-scheme: dark;
+}
+
+html.light {
+  --paper: #eef3ec;          /* pale sage editor background */
+  --paper-alt: #e2ebde;      /* panel / card background */
+  --paper-raised: #ffffff;   /* elevated cards, code windows */
+  --line: rgba(16, 20, 14, 0.12);
+  --line-strong: rgba(16, 20, 14, 0.22);
+
+  --ink: #10140f;
+  --ink-soft: #4c5a51;
+  --ink-faint: #7c8c81;
+
+  --red: #ff2d20;
+  --red-dim: #c72217;
+  --green: #00c46f;
+  --green-dim: #00a35d;
+  --amber: #c98420;
+  --blue: #2f6fb3;
+
+  --shadow: 0 1px 2px rgba(16,20,14,.04), 0 12px 32px -12px rgba(16,20,14,.16);
+  color-scheme: light;
 }
 
 /* ============================================================
