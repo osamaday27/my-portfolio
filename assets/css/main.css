@@ -2,7 +2,7 @@
 
 @import "tailwindcss";
 
-/* تعريف الألوان المخصصة للتصميم الأسود والذهبي */
+/* تعريف الألوان المخصصة */
 @theme {
   --color-dark: #0a0a0a;
   --color-dark-100: #121212;
@@ -11,27 +11,39 @@
   --color-gold: #d4a847;
   --color-gold-light: #f0d080;
   --color-gold-dark: #b8922f;
-  --color-gold-glow: rgba(212, 168, 71, 0.15);
 }
 
-@layer base {
-  * {
-    @apply transition-colors duration-300;
-  }
-  
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    @apply bg-dark text-white font-sans antialiased;
-  }
-}
-
-@layer components {
-  /* نصوص ذهبية */
+/* تعريف الكلاسات المخصصة باستخدام @layer utilities */
+@layer utilities {
   .gold-text {
-    @apply text-gold;
+    color: var(--color-gold);
+  }
+  
+  .gold-border {
+    border-color: var(--color-gold);
+  }
+  
+  .gold-bg {
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+  }
+  
+  .gold-glow {
+    box-shadow: 0 0 40px rgba(212, 168, 71, 0.1), 0 0 80px rgba(212, 168, 71, 0.05);
+  }
+  
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 60px rgba(212, 168, 71, 0.2), 0 0 120px rgba(212, 168, 71, 0.1);
+  }
+  
+  .glass-card {
+    background-color: rgba(18, 18, 18, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 168, 71, 0.1);
+  }
+  
+  .glass-card:hover {
+    border-color: rgba(212, 168, 71, 0.3);
   }
   
   .gold-gradient-text {
@@ -41,50 +53,69 @@
     background-clip: text;
   }
   
-  /* حدود ذهبية */
-  .gold-border {
-    @apply border-gold;
+  .gold-divider {
+    width: 5rem;
+    height: 0.25rem;
+    background-color: var(--color-gold);
+    margin: 0 auto;
+    border-radius: 9999px;
+  }
+}
+
+/* الكلاسات العامة */
+@layer base {
+  * {
+    transition-property: color, background-color, border-color;
+    transition-duration: 300ms;
   }
   
-  /* خلفيات ذهبية */
-  .gold-bg {
-    @apply bg-gold text-dark font-semibold;
+  html {
+    scroll-behavior: smooth;
   }
   
-  /* تأثير الإضاءة الذهبية */
-  .gold-glow {
-    box-shadow: 0 0 40px rgba(212, 168, 71, 0.1), 0 0 80px rgba(212, 168, 71, 0.05);
+  body {
+    background-color: var(--color-dark);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  
-  .gold-glow-hover:hover {
-    box-shadow: 0 0 60px rgba(212, 168, 71, 0.2), 0 0 120px rgba(212, 168, 71, 0.1);
-  }
-  
-  /* بطاقات زجاجية */
-  .glass-card {
-    @apply bg-dark-100/50 backdrop-blur-sm border border-gold/10;
-  }
-  
-  .glass-card:hover {
-    @apply border-gold/30 gold-glow;
-  }
-  
-  /* أزرار */
+}
+
+/* تعريفات إضافية للـ components */
+@layer components {
   .btn-gold {
-    @apply gold-bg px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20;
+    background-color: var(--color-gold);
+    color: var(--color-dark);
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition-property: all;
+    transition-duration: 300ms;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .btn-gold:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(212, 168, 71, 0.2);
   }
   
   .btn-outline-gold {
-    @apply border-2 border-gold text-gold px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-gold hover:text-dark;
+    border: 2px solid var(--color-gold);
+    color: var(--color-gold);
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition-property: all;
+    transition-duration: 300ms;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
   
-  /* خط فاصل ذهبي */
-  .gold-divider {
-    @apply w-20 h-1 bg-gold mx-auto rounded-full;
-  }
-  
-  /* تأثيرات للنصوص */
-  .text-shadow-gold {
-    text-shadow: 0 0 30px rgba(212, 168, 71, 0.3);
+  .btn-outline-gold:hover {
+    background-color: var(--color-gold);
+    color: var(--color-dark);
   }
 }
