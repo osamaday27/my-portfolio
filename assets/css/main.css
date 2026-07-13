@@ -1,121 +1,282 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
-@import "tailwindcss";
+/* ============================================================
+   DESIGN TOKENS — "light IDE" default, "dark IDE" override
+   ============================================================ */
+:root {
+  /* -- surfaces (light / paper) -- */
+  --paper: #eef3ec;          /* pale sage editor background */
+  --paper-alt: #e2ebde;      /* panel / card background */
+  --paper-raised: #ffffff;   /* elevated cards, code windows */
+  --line: rgba(16, 20, 14, 0.12);
+  --line-strong: rgba(16, 20, 14, 0.22);
 
-/* تعريف الألوان المخصصة */
-@theme {
-  --color-dark: #0a0a0a;
-  --color-dark-100: #121212;
-  --color-dark-200: #1a1a1a;
-  --color-dark-300: #2a2a2a;
-  --color-gold: #d4a847;
-  --color-gold-light: #f0d080;
-  --color-gold-dark: #b8922f;
+  /* -- ink (light) -- */
+  --ink: #10140f;
+  --ink-soft: #4c5a51;
+  --ink-faint: #7c8c81;
+
+  /* -- accents, lifted straight from the stack -- */
+  --red: #ff2d20;      /* laravel */
+  --red-dim: #c72217;
+  --green: #00c46f;    /* nuxt / vue territory, tuned for light bg contrast */
+  --green-dim: #00a35d;
+  --amber: #c98420;    /* "comment" color, tuned for light bg */
+  --blue: #2f6fb3;     /* sql / db accent */
+
+  --shadow: 0 1px 2px rgba(16,20,14,.04), 0 12px 32px -12px rgba(16,20,14,.16);
+  --radius: 14px;
+
+  color-scheme: light;
 }
 
-/* تعريف الكلاسات المخصصة باستخدام @layer utilities */
-@layer utilities {
-  .gold-text {
-    color: var(--color-gold);
-  }
-  
-  .gold-border {
-    border-color: var(--color-gold);
-  }
-  
-  .gold-bg {
-    background-color: var(--color-gold);
-    color: var(--color-dark);
-  }
-  
-  .gold-glow {
-    box-shadow: 0 0 40px rgba(212, 168, 71, 0.1), 0 0 80px rgba(212, 168, 71, 0.05);
-  }
-  
-  .gold-glow-hover:hover {
-    box-shadow: 0 0 60px rgba(212, 168, 71, 0.2), 0 0 120px rgba(212, 168, 71, 0.1);
-  }
-  
-  .glass-card {
-    background-color: rgba(18, 18, 18, 0.5);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(212, 168, 71, 0.1);
-  }
-  
-  .glass-card:hover {
-    border-color: rgba(212, 168, 71, 0.3);
-  }
-  
-  .gold-gradient-text {
-    background: linear-gradient(135deg, #d4a847, #f0d080, #b8922f);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .gold-divider {
-    width: 5rem;
-    height: 0.25rem;
-    background-color: var(--color-gold);
-    margin: 0 auto;
-    border-radius: 9999px;
-  }
+html.dark {
+  --paper: #0b0f0d;
+  --paper-alt: #121712;
+  --paper-raised: #151b15;
+  --line: rgba(231, 239, 229, 0.12);
+  --line-strong: rgba(231, 239, 229, 0.22);
+
+  --ink: #eaf1e7;
+  --ink-soft: #a3b3a8;
+  --ink-faint: #66766c;
+
+  --red: #ff5245;
+  --red-dim: #ff2d20;
+  --green: #00dc82;
+  --green-dim: #00b96f;
+  --amber: #e8a33d;
+  --blue: #5b9bdb;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 20px 48px -16px rgba(0,0,0,.6);
+  color-scheme: dark;
 }
 
-/* الكلاسات العامة */
-@layer base {
-  * {
-    transition-property: color, background-color, border-color;
-    transition-duration: 300ms;
-  }
-  
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    background-color: var(--color-dark);
-    color: #ffffff;
-    font-family: 'Inter', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
 }
 
-/* تعريفات إضافية للـ components */
-@layer components {
-  .btn-gold {
-    background-color: var(--color-gold);
-    color: var(--color-dark);
-    padding: 0.75rem 2rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    transition-property: all;
-    transition-duration: 300ms;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .btn-gold:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 40px rgba(212, 168, 71, 0.2);
-  }
-  
-  .btn-outline-gold {
-    border: 2px solid var(--color-gold);
-    color: var(--color-gold);
-    padding: 0.75rem 2rem;
-    border-radius: 9999px;
-    font-weight: 600;
-    transition-property: all;
-    transition-duration: 300ms;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .btn-outline-gold:hover {
-    background-color: var(--color-gold);
-    color: var(--color-dark);
-  }
+::selection { background: var(--amber); color: var(--paper); }
+
+a { color: inherit; text-decoration: none; }
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
+
+.display {
+  font-family: 'Amiri', serif;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+@media (min-width: 768px)  { .container { padding: 0 2.5rem; } }
+@media (min-width: 1280px) { .container { padding: 0 3rem; } }
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  color: var(--green-dim);
+  font-weight: 600;
+}
+.section-eyebrow::before { content: "//"; color: var(--ink-faint); }
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: .5rem 0 0;
+}
+.accent-red   { color: var(--red); }
+.accent-green { color: var(--green-dim); }
+.accent-amber { color: var(--amber); }
+
+/* ============================================================
+   LINE-NUMBER GUTTER — decorative structural device
+   ============================================================ */
+.gutter-section {
+  position: relative;
+  padding-inline-end: 0;
+}
+.gutter-section::before {
+  content: attr(data-line-start) "\A" attr(data-line-start2) "\A" attr(data-line-start3);
+  white-space: pre;
+  position: absolute;
+  top: 0;
+  inset-inline-start: -2.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  line-height: 2.1;
+  color: var(--ink-faint);
+  opacity: .55;
+  display: none;
+}
+@media (min-width: 1280px) {
+  .gutter-section::before { display: block; }
+}
+
+/* ============================================================
+   EDITOR CHROME — tab bar, traffic lights, window frame
+   ============================================================ */
+.traffic-lights { display: inline-flex; gap: .45rem; }
+.traffic-lights span {
+  width: 11px; height: 11px; border-radius: 50%;
+  display: inline-block;
+}
+.traffic-lights .tl-red    { background: var(--red); }
+.traffic-lights .tl-amber  { background: var(--amber); }
+.traffic-lights .tl-green  { background: var(--green); }
+
+.window {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.window-titlebar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-alt);
+}
+.window-titlebar .filename {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  font-size: .78rem;
+  color: var(--ink-soft);
+  margin-inline-start: .25rem;
+}
+.window-body { padding: 1.5rem; }
+
+/* ============================================================
+   BUTTONS — styled as terminal commands
+   ============================================================ */
+.btn-cmd {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .85rem;
+  font-weight: 500;
+  padding: .85rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+  white-space: nowrap;
+}
+.btn-cmd::before { content: "$"; opacity: .55; }
+.btn-cmd.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-cmd.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(0,0,0,.35);
+}
+.btn-cmd.outline {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: transparent;
+}
+.btn-cmd.outline:hover {
+  border-color: var(--green-dim);
+  color: var(--green-dim);
+}
+
+/* ============================================================
+   BADGES / TAGS
+   ============================================================ */
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: .68rem;
+  font-weight: 600;
+  padding: .2rem .55rem;
+  border-radius: 5px;
+  letter-spacing: .02em;
+}
+.tag-red   { background: color-mix(in srgb, var(--red) 14%, transparent);   color: var(--red-dim); }
+.tag-green { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green-dim); }
+.tag-amber { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); }
+.tag-blue  { background: color-mix(in srgb, var(--blue) 16%, transparent);  color: var(--blue); }
+
+/* ============================================================
+   MOTION
+   ============================================================ */
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--red);
+  margin-inline-start: 4px;
+  vertical-align: -2px;
+  animation: caret-blink 1s step-end infinite;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.rise-1 { animation-delay: .05s; }
+.rise-2 { animation-delay: .15s; }
+.rise-3 { animation-delay: .25s; }
+.rise-4 { animation-delay: .35s; }
+.rise-5 { animation-delay: .45s; }
+.rise-6 { animation-delay: .55s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .caret { animation: none !important; }
+}
+
+/* scrollbar, subtle */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; }
