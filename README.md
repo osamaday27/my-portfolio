@@ -1,75 +1,52 @@
-# Nuxt Minimal Starter
+# DevPro — إعادة تصميم "Code Editor"
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## الفكرة
+كل الموقع مصمم كأنه محرر أكواد (IDE): شريط تبويبات بدل الناف بار العادي،
+نافذة كود بها traffic-lights، فجوة أرقام أسطر جانبية، ومهاراتك معروضة كملف
+`stack.json` حقيقي بدل أيقونات عادية. الوضع الفاتح (Light IDE) هو الافتراضي،
+والداكن (Dark IDE) اختياري بنفس الألوان لكن أغمق.
 
-## Setup
+## الألوان مأخوذة من الستاك نفسه
+- أحمر Laravel `#ff2d20`
+- أخضر Nuxt `#00c46f` (فاتح) / `#00dc82` (داكن)
+- كهرماني "تعليق كود" `#c98420`
+- أزرق SQL `#2f6fb3`
 
-Make sure to install dependencies:
+## الخطوط
+Amiri (عربي، للعناوين الكبيرة) + IBM Plex Sans Arabic (عربي، للنصوص) +
+JetBrains Mono (لاتيني، للأكواد والوسوم — تبقى دائماً LTR داخل الصفحة RTL).
 
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+## الملفات
+```
+assets/css/main.css        التوكنز، الخطوط، الأنيميشن
+layouts/default.vue        شريط التبويبات + الفوتر الطرفي
+components/ThemeToggle.vue زر تبديل الوضع (فاتح افتراضي)
+components/SkillStack.vue  عنصر التمييز: مهاراتك كملف stack.json
+components/ServiceRow.vue  صف خدمة بأسلوب مستكشف الملفات
+components/PricingBoard.vue أسعار منفصلة لكل خدمة (تبويبات)
+pages/index.vue            الصفحة الرئيسية كاملة
+pages/portfolio/[slug].vue معرض أعمال ديناميكي لكل خدمة + Lightbox
 ```
 
-## Development Server
+## خطوات التركيب
+1. انسخ الملفات فوق نفس المسارات في مشروع Nuxt الحالي.
+2. تأكد أن عندك هذه الموديولات في `nuxt.config.ts`:
+   ```ts
+   modules: ['@nuxtjs/color-mode', 'nuxt-icon'],
+   colorMode: { preference: 'light', fallback: 'light', classSuffix: '' }
+   ```
+   `classSuffix: ''` مهم — الـ CSS يعتمد على `html.dark` مباشرة (زي كود الثيم toggle الأصلي).
+3. أضف `assets/css/main.css` في `css: ['~/assets/css/main.css']` داخل `nuxt.config.ts`.
+4. استبدل `/1.png` بصورتك الشخصية (نفس المسار المستخدم في نسختك الأصلية).
+5. `app.vue` لازم يستخدم `<NuxtLayout><NuxtPage /></NuxtLayout>` عشان الـ layout يشتغل.
 
-Start the development server on `http://localhost:3000`:
+## معرض الأعمال
+الرابط `/portfolio/web-apps` أو `/portfolio/mobile-apps` أو `/portfolio/graphic-design`
+أو `/portfolio/courses` — كل قسم من الصفحة الرئيسية (services) بيودي مباشرة لمعرض
+خاص بيه. معرض تطبيقات الويب فيه أكبر عدد مشاريع لأنه الأهم بالنسبة لك.
+الصور حالياً placeholders من picsum.photos — استبدلها بصور مشاريعك الحقيقية.
 
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Responsive
+مبني على 3 نقاط توقف: موبايل (افتراضي)، تابلت `640px`/`768px`، ديسكتوب `1024px`+.
+شريط التبويبات نفسه يختفي تحت `900px` ويعتمد على القائمة السفلية بدلاً منه — لو
+حابب قائمة هامبرغر كاملة للموبايل قولّي أضيفها.
