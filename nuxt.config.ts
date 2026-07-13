@@ -1,20 +1,21 @@
+import { defineNuxtConfig } from 'nuxt/config'
+
 export default defineNuxtConfig({
+  compatibilityDate: '2026-07-13',
   css: ['~/assets/css/main.css'],
+  
   postcss: {
     plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
+      '@tailwindcss/postcss': {},  // لـ v4
+      // أو 'tailwindcss': {},     // لـ v3
     },
   },
-  modules: ['@nuxtjs/color-mode'],
+  
+  modules: ['@nuxtjs/color-mode', '@nuxt/icon'],
+  
   colorMode: {
     preference: 'dark',
     fallback: 'dark',
-    hid: 'nuxt-color-mode-script',
-    globalName: '__NUXT_COLOR_MODE__',
-    componentName: 'ColorScheme',
-    classPrefix: '',
-    classSuffix: '',
-    storageKey: 'nuxt-color-mode'
+    classSuffix: ''
   }
 })

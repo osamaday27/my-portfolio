@@ -1,109 +1,90 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-:root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f3f4f6;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --accent: #6366f1;
-  --accent-dark: #4f46e5;
-  --card-bg: #ffffff;
-  --border-color: #e5e7eb;
+@import "tailwindcss";
+
+/* تعريف الألوان المخصصة للتصميم الأسود والذهبي */
+@theme {
+  --color-dark: #0a0a0a;
+  --color-dark-100: #121212;
+  --color-dark-200: #1a1a1a;
+  --color-dark-300: #2a2a2a;
+  --color-gold: #d4a847;
+  --color-gold-light: #f0d080;
+  --color-gold-dark: #b8922f;
+  --color-gold-glow: rgba(212, 168, 71, 0.15);
 }
 
-.dark {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --accent: #818cf8;
-  --accent-dark: #6366f1;
-  --card-bg: #1e293b;
-  --border-color: #334155;
+@layer base {
+  * {
+    @apply transition-colors duration-300;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark text-white font-sans antialiased;
+  }
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent), #a78bfa, #ec4899);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: white;
-  padding: 0.75rem 2rem;
-  border: none;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text-primary);
-  padding: 0.75rem 2rem;
-  border: 2px solid var(--accent);
-  border-radius: 0.5rem;
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.btn-outline:hover {
-  background: var(--accent);
-  color: white;
-}
-
-.card {
-  background: var(--card-bg);
-  border-radius: 1rem;
-  padding: 2rem;
-  border: 1px solid var(--border-color);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
-}
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
-@media (max-width: 768px) {
-  .section-title {
-    font-size: 2rem;
+@layer components {
+  /* نصوص ذهبية */
+  .gold-text {
+    @apply text-gold;
+  }
+  
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #d4a847, #f0d080, #b8922f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* حدود ذهبية */
+  .gold-border {
+    @apply border-gold;
+  }
+  
+  /* خلفيات ذهبية */
+  .gold-bg {
+    @apply bg-gold text-dark font-semibold;
+  }
+  
+  /* تأثير الإضاءة الذهبية */
+  .gold-glow {
+    box-shadow: 0 0 40px rgba(212, 168, 71, 0.1), 0 0 80px rgba(212, 168, 71, 0.05);
+  }
+  
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 60px rgba(212, 168, 71, 0.2), 0 0 120px rgba(212, 168, 71, 0.1);
+  }
+  
+  /* بطاقات زجاجية */
+  .glass-card {
+    @apply bg-dark-100/50 backdrop-blur-sm border border-gold/10;
+  }
+  
+  .glass-card:hover {
+    @apply border-gold/30 gold-glow;
+  }
+  
+  /* أزرار */
+  .btn-gold {
+    @apply gold-bg px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-gold/20;
+  }
+  
+  .btn-outline-gold {
+    @apply border-2 border-gold text-gold px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:bg-gold hover:text-dark;
+  }
+  
+  /* خط فاصل ذهبي */
+  .gold-divider {
+    @apply w-20 h-1 bg-gold mx-auto rounded-full;
+  }
+  
+  /* تأثيرات للنصوص */
+  .text-shadow-gold {
+    text-shadow: 0 0 30px rgba(212, 168, 71, 0.3);
   }
 }
