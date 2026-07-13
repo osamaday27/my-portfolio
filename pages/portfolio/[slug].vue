@@ -2,12 +2,12 @@
   <div v-if="category">
     <!-- breadcrumb / path bar -->
     <div class="path-bar">
-      <div class="container path-inner mono">
-        <NuxtLink to="/">~/home</NuxtLink>
-        <span class="sep">/</span>
-        <NuxtLink to="/#services">services</NuxtLink>
-        <span class="sep">/</span>
-        <span class="accent-red">{{ category.slug }}</span>
+      <div class="container path-inner">
+        <NuxtLink to="/">الرئيسية</NuxtLink>
+        <span class="sep">‹</span>
+        <NuxtLink to="/#services">الخدمات</NuxtLink>
+        <span class="sep">‹</span>
+        <span class="accent-red">{{ category.title }}</span>
       </div>
     </div>
 
@@ -17,10 +17,10 @@
           <span class="traffic-lights">
             <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
           </span>
-          <span class="filename">{{ category.slug }}/README.md</span>
+          <span class="filename">نبذة عن الخدمة</span>
         </div>
         <div class="window-body">
-          <p class="section-eyebrow">{{ category.folder }}</p>
+          <p class="section-eyebrow">معرض الأعمال</p>
           <h1 class="section-title">{{ category.title }}</h1>
           <p class="section-lead">{{ category.intro }}</p>
           <div class="stack-badges">
@@ -42,7 +42,7 @@
           >
             <div class="proj-thumb-wrap">
               <img :src="project.image" :alt="project.title" class="proj-thumb" loading="lazy" />
-              <span class="proj-overlay mono">
+              <span class="proj-overlay">
                 <Icon name="ph:arrow-square-out" size="18" /> عرض المشروع
               </span>
             </div>
@@ -69,8 +69,10 @@
             <span class="traffic-lights">
               <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
             </span>
-            <span class="filename">{{ active.title }}.preview</span>
-            <button class="close-btn mono" @click="active = null">esc ✕</button>
+            <span class="filename">{{ active.title }}</span>
+            <button class="close-btn" @click="active = null">
+              <Icon name="ph:x-bold" size="16" /> إغلاق
+            </button>
           </div>
           <div class="window-body lightbox-body">
             <img :src="active.image" :alt="active.title" class="lightbox-img" />
@@ -80,7 +82,7 @@
               <div class="proj-tags">
                 <span v-for="t in active.tags" :key="t" class="tag tag-green">{{ t }}</span>
               </div>
-              <a href="#" class="btn-cmd primary" style="margin-top:1.25rem;">visit --live-site</a>
+              <a href="#" class="btn-cmd primary" style="margin-top:1.25rem;">مشاهدة المشروع كاملاً</a>
             </div>
           </div>
         </div>
@@ -89,8 +91,8 @@
   </div>
 
   <div v-else class="container not-found">
-    <p class="mono">404 // service not found</p>
-    <NuxtLink to="/#services" class="btn-cmd primary" style="margin-top:1.5rem;">back --home</NuxtLink>
+    <p class="not-found-title">هذه الخدمة غير موجودة</p>
+    <NuxtLink to="/#services" class="btn-cmd primary" style="margin-top:1.5rem;">الرجوع للرئيسية</NuxtLink>
   </div>
 </template>
 
@@ -163,7 +165,7 @@ useHead(() => ({
 
 <style scoped>
 .path-bar { border-bottom: 1px solid var(--line); background: var(--paper-alt); }
-.path-inner { display: flex; align-items: center; gap: .5rem; padding: .85rem 0; font-size: .78rem; direction: ltr; }
+.path-inner { display: flex; align-items: center; gap: .6rem; padding: .85rem 0; font-size: .84rem; }
 .path-inner a { color: var(--ink-soft); }
 .path-inner a:hover { color: var(--red); }
 .sep { color: var(--ink-faint); }
@@ -222,11 +224,14 @@ useHead(() => ({
 .lightbox-panel { max-width: 900px; width: 100%; max-height: 90vh; overflow-y: auto; }
 .close-btn {
   margin-inline-start: auto;
-  background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: .78rem;
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: none; border: none; color: var(--ink-soft); cursor: pointer; font-size: .82rem;
 }
+.close-btn:hover { color: var(--red); }
 .lightbox-body { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
 @media (min-width: 768px) { .lightbox-body { grid-template-columns: 1.3fr 1fr; } }
 .lightbox-img { width: 100%; border-radius: 10px; object-fit: cover; }
 
 .not-found { padding: 8rem 0; text-align: center; }
+.not-found-title { font-size: 1.2rem; font-weight: 600; color: var(--ink-soft); }
 </style>

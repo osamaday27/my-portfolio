@@ -19,7 +19,6 @@
             active-class="tab-active"
           >
             <span class="dot" :class="tab.dotClass"></span>
-            <span class="mono tab-file">{{ tab.file }}</span>
             <span class="tab-label">{{ tab.label }}</span>
           </NuxtLink>
         </nav>
@@ -56,7 +55,7 @@
         </div>
 
         <div class="term-col">
-          <p class="mono term-heading">// services</p>
+          <p class="term-heading">الخدمات</p>
           <ul class="term-list">
             <li v-for="s in footerServices" :key="s.slug">
               <NuxtLink :to="`/portfolio/${s.slug}`">{{ s.label }}</NuxtLink>
@@ -65,20 +64,18 @@
         </div>
 
         <div class="term-col">
-          <p class="mono term-heading">// run</p>
-          <div class="term-cmd-block mono">
-            <p><span class="accent-green">$</span> git clone contact@ahmed.dev</p>
-            <p class="term-output">Cloning into 'new-project'...</p>
-            <p class="term-output">done. <span class="caret"></span></p>
-          </div>
+          <p class="term-heading">لنبدأ مشروعك</p>
+          <p class="term-note">
+            راسلني بفكرتك وهرد عليك بتصور أولي وسعر تقريبي خلال 24 ساعة.
+          </p>
           <a href="mailto:dev@example.com" class="btn-cmd primary" style="margin-top:1rem;">
-            email --send
+            راسلني الآن
           </a>
         </div>
       </div>
 
       <div class="container term-bottom">
-        <p class="mono">© 2026 ahmed.dev — build 1.0.0</p>
+        <p>© 2026 ahmed.dev — جميع الحقوق محفوظة</p>
         <div class="term-bottom-links">
           <a href="#">سياسة الخصوصية</a>
           <a href="#">شروط الاستخدام</a>
@@ -90,11 +87,11 @@
 
 <script setup>
 const tabs = [
-  { label: 'الرئيسية', file: 'home.vue', href: '/', dotClass: 'dot-red' },
-  { label: 'المهارات', file: 'stack.json', href: '/#stack', dotClass: 'dot-green' },
-  { label: 'الخدمات', file: 'services.vue', href: '/#services', dotClass: 'dot-amber' },
-  { label: 'الأسعار', file: 'pricing.vue', href: '/#pricing', dotClass: 'dot-blue' },
-  { label: 'تواصل', file: 'contact.vue', href: '/#contact', dotClass: 'dot-red' },
+  { label: 'الرئيسية', href: '/', dotClass: 'dot-red' },
+  { label: 'المهارات', href: '/#stack', dotClass: 'dot-green' },
+  { label: 'الخدمات', href: '/#services', dotClass: 'dot-amber' },
+  { label: 'الأسعار', href: '/#pricing', dotClass: 'dot-blue' },
+  { label: 'تواصل', href: '/#contact', dotClass: 'dot-red' },
 ]
 
 const footerServices = [
@@ -149,7 +146,6 @@ const footerServices = [
 }
 .tab:hover { color: var(--ink); background: var(--paper); }
 .tab-active { color: var(--ink); border-color: var(--red); font-weight: 600; }
-.tab-file { font-size: .74rem; opacity: .65; }
 
 .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .dot-red { background: var(--red); }
@@ -189,15 +185,8 @@ html.dark .term-desc { color: var(--ink-soft); }
 .term-list a:hover { color: var(--red); }
 html.dark .term-list a { color: var(--ink-soft); }
 
-.term-cmd-block {
-  background: rgba(255,255,255,.05);
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 10px;
-  padding: 1rem;
-  font-size: .78rem;
-  line-height: 1.9;
-}
-.term-output { color: rgba(238,243,236,.5); }
+.term-note { color: rgba(238,243,236,.65); font-size: .88rem; line-height: 1.8; }
+html.dark .term-note { color: var(--ink-soft); }
 
 .term-bottom {
   border-top: 1px solid rgba(238,243,236,.14);

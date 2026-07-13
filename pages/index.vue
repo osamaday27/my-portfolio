@@ -9,31 +9,26 @@
             <span class="traffic-lights">
               <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
             </span>
-            <span class="filename">profile.php</span>
+            <span class="filename">نبذة عني</span>
           </div>
           <div class="window-body">
-            <p class="mono comment-line">/**</p>
-            <p class="mono comment-line indent">* full-stack developer</p>
-            <p class="mono comment-line indent">* PHP · Laravel · Livewire · Vue · Nuxt</p>
-            <p class="mono comment-line">*/</p>
+            <p class="eyebrow-line">مطوّر مواقع وتطبيقات متكامل</p>
 
             <h1 class="hero-title">
-              أحمد <span class="accent-red">المبرمج</span>
+              أحمد<span class="accent-red">عماشة</span>
             </h1>
 
-            <p class="mono fn-sig">
-              function <span class="accent-green">buildProduct</span>(<span class="accent-amber">idea</span>) {`{`}
+            <p class="hero-flow">
+              فكرتك <span class="accent-amber">←</span> تصميم وبرمجة <span class="accent-green">←</span> منتج جاهز للنشر<span class="caret"></span>
             </p>
-            <p class="mono fn-body">&nbsp;&nbsp;return launch(idea);</p>
-            <p class="mono fn-sig">{`}`}<span class="caret"></span></p>
 
             <p class="hero-desc">
               أحوّل الفكرة إلى منتج رقمي جاهز للنشر: واجهة خلفية متينة بلارافيل، وواجهة أمامية سريعة بـ Vue وNuxt.
             </p>
 
             <div class="hero-actions">
-              <a href="#services" class="btn-cmd primary">explore --services</a>
-              <a href="#contact" class="btn-cmd outline">contact --me</a>
+              <a href="#services" class="btn-cmd primary">شاهد خدماتي</a>
+              <a href="#contact" class="btn-cmd outline">تواصل معي</a>
             </div>
           </div>
         </div>
@@ -44,12 +39,12 @@
             <span class="traffic-lights">
               <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
             </span>
-            <span class="mono filename url-pill">ahmed.dev/preview</span>
+            <span class="filename url-pill">صورتي الشخصية</span>
           </div>
           <div class="window-body preview-body">
             <img src="/1.png" alt="أحمد المبرمج" class="preview-img" />
-            <span class="status-pill mono">
-              <span class="dot dot-green"></span> available for work
+            <span class="status-pill">
+              <span class="dot dot-green"></span> متاح للعمل حالياً
             </span>
           </div>
         </div>
@@ -60,16 +55,16 @@
     <section id="stack" class="section gutter-section" data-line-start="01" data-line-start2="02" data-line-start3="03">
       <div class="container stack-grid">
         <div class="rise-in">
-          <p class="section-eyebrow">stack.json</p>
+          <p class="section-eyebrow">مهاراتي</p>
           <h2 class="section-title">أدوات <span class="accent-green">أثق بها</span></h2>
           <p class="section-lead">
             خمس سنوات من بناء منتجات حقيقية علّمتني أن أختار الأداة المناسبة، لا الأكثر رواجاً.
             في الخلفية: PHP وLaravel وLivewire وMySQL. في الواجهة: Vue وNuxt وJavaScript.
           </p>
-          <ul class="stack-notes mono">
-            <li><span class="accent-red">▸</span> Laravel + Livewire لتطبيقات تفاعلية بدون تعقيد SPA</li>
-            <li><span class="accent-green">▸</span> Vue / Nuxt لواجهات سريعة وSEO-friendly</li>
-            <li><span class="accent-amber">▸</span> SQL منظم = أداء ثابت مع نمو البيانات</li>
+          <ul class="stack-notes">
+            <li><span class="accent-red">•</span> Laravel وLivewire لبناء أنظمة تفاعلية سريعة وسهلة الصيانة</li>
+            <li><span class="accent-green">•</span> Vue وNuxt لواجهات سريعة التحميل وصديقة لمحركات البحث</li>
+            <li><span class="accent-amber">•</span> قواعد بيانات منظمة تعطي أداءً ثابتاً مهما كبر مشروعك</li>
           </ul>
         </div>
 
@@ -81,9 +76,9 @@
     <section id="services" class="section">
       <div class="container">
         <div class="section-head rise-in">
-          <p class="section-eyebrow">services/</p>
+          <p class="section-eyebrow">خدماتي</p>
           <h2 class="section-title">الخدمات <span class="accent-red">التي أقدّمها</span></h2>
-          <p class="section-lead">افتح أي مجلد لتشاهد أعمالاً حقيقية من هذا النوع.</p>
+          <p class="section-lead">اضغط على أي خدمة لتشاهد أعمالاً حقيقية من هذا النوع.</p>
         </div>
 
         <div class="file-list">
@@ -101,7 +96,7 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head rise-in">
-          <p class="section-eyebrow">pricing.vue</p>
+          <p class="section-eyebrow">الأسعار</p>
           <h2 class="section-title">أسعار <span class="accent-amber">لكل خدمة</span></h2>
           <p class="section-lead">اختر الخدمة أولاً، ثم الباقة التي تناسب حجم مشروعك.</p>
         </div>
@@ -118,35 +113,35 @@
             <span class="traffic-lights">
               <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
             </span>
-            <span class="filename">contact.sh</span>
+            <span class="filename">تواصل معي</span>
           </div>
           <div class="window-body contact-body">
             <div class="contact-copy">
-              <p class="mono comment-line">$ echo "لنبدأ مشروعك"</p>
+              <p class="section-eyebrow">لنبدأ مشروعك</p>
               <h2 class="section-title" style="margin-top:.5rem;">لديك فكرة؟ <span class="accent-green">لنبنيها معاً</span></h2>
               <p class="hero-desc">راسلني وسأرد خلال 24 ساعة مع تصور أولي وتقدير سعر.</p>
               <div class="hero-actions">
                 <a href="mailto:dev@example.com" class="btn-cmd primary">
-                  <Icon name="ph:envelope" size="16" /> email --send
+                  <Icon name="ph:envelope" size="16" /> أرسل إيميل
                 </a>
                 <a href="#" class="btn-cmd outline">
-                  <Icon name="ph:whatsapp-logo" size="16" /> whatsapp --open
+                  <Icon name="ph:whatsapp-logo" size="16" /> تواصل واتساب
                 </a>
               </div>
             </div>
 
             <form class="contact-form" @submit.prevent>
-              <label class="mono form-label" for="cname">--name</label>
+              <label class="form-label" for="cname">الاسم</label>
               <input id="cname" type="text" placeholder="اسمك" class="form-input" />
 
-              <label class="mono form-label" for="cemail">--email</label>
+              <label class="form-label" for="cemail">البريد الإلكتروني</label>
               <input id="cemail" type="email" placeholder="بريدك الإلكتروني" class="form-input" />
 
-              <label class="mono form-label" for="cmsg">--message</label>
+              <label class="form-label" for="cmsg">تفاصيل مشروعك</label>
               <textarea id="cmsg" rows="4" placeholder="حدّثني عن مشروعك" class="form-input"></textarea>
 
               <button type="submit" class="btn-cmd primary" style="width:100%; justify-content:center;">
-                send --message
+                إرسال الرسالة
               </button>
             </form>
           </div>
@@ -203,7 +198,7 @@ const services = [
 const pricingCategories = [
   {
     slug: 'web-apps',
-    file: 'web-apps.json',
+    label: 'تطبيقات الويب',
     tint: '#00c46f',
     plans: [
       { name: 'أساسي', price: '$199', period: 'مشروع', popular: false,
@@ -216,7 +211,7 @@ const pricingCategories = [
   },
   {
     slug: 'mobile-apps',
-    file: 'mobile-apps.json',
+    label: 'تطبيقات الموبايل',
     tint: '#2f6fb3',
     plans: [
       { name: 'بداية', price: '$399', period: 'تطبيق', popular: false,
@@ -229,7 +224,7 @@ const pricingCategories = [
   },
   {
     slug: 'graphic-design',
-    file: 'graphic-design.json',
+    label: 'التصميم الجرافيكي',
     tint: '#c98420',
     plans: [
       { name: 'شعار', price: '$79', period: 'تصميم', popular: false,
@@ -242,7 +237,7 @@ const pricingCategories = [
   },
   {
     slug: 'courses',
-    file: 'courses.json',
+    label: 'الدورات التدريبية',
     tint: '#ff2d20',
     plans: [
       { name: 'مقدمة', price: '$29', period: 'دورة', popular: false,
@@ -268,8 +263,13 @@ const pricingCategories = [
   .hero-grid { grid-template-columns: 1.1fr .9fr; }
 }
 
-.comment-line { color: var(--ink-faint); font-size: .82rem; margin: 0; }
-.comment-line.indent { padding-inline-start: .5rem; }
+.eyebrow-line {
+  color: var(--green-dim);
+  font-size: .82rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: .02em;
+}
 
 .hero-title {
   font-family: 'Amiri', serif;
@@ -279,8 +279,12 @@ const pricingCategories = [
   line-height: 1.1;
 }
 
-.fn-sig, .fn-body { margin: 0; font-size: .88rem; direction: ltr; text-align: left; }
-.fn-body { padding-inline-start: 1.5rem; color: var(--ink-soft); }
+.hero-flow {
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
 
 .hero-desc { color: var(--ink-soft); margin: 1.5rem 0 1.75rem; max-width: 46ch; line-height: 1.9; }
 
@@ -361,7 +365,7 @@ const pricingCategories = [
 @media (min-width: 900px) { .contact-body { grid-template-columns: 1.1fr .9fr; } }
 
 .contact-form { display: flex; flex-direction: column; gap: .4rem; }
-.form-label { font-size: .72rem; color: var(--ink-faint); margin-top: .6rem; direction: ltr; text-align: left; }
+.form-label { font-size: .78rem; color: var(--ink-faint); margin-top: .6rem; }
 .form-input {
   background: var(--paper);
   border: 1px solid var(--line);

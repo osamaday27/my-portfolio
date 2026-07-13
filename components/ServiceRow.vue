@@ -7,13 +7,12 @@
     <span class="file-main">
       <span class="file-name-line">
         <span class="file-name">{{ service.title }}</span>
-        <span class="tag" :class="service.tagClass">{{ service.ext }}</span>
       </span>
-      <span class="file-comment mono">// {{ service.description }}</span>
+      <span class="file-comment">{{ service.description }}</span>
     </span>
 
     <span class="file-meta">
-      <span class="mono file-count">{{ service.count }}</span>
+      <span class="file-count">{{ service.count }}</span>
       <Icon name="ph:arrow-left" size="18" class="file-arrow" />
     </span>
   </NuxtLink>
@@ -56,10 +55,10 @@ defineProps({
 .file-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
 .file-name-line { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 .file-name { font-weight: 700; font-size: 1.05rem; }
-.file-comment { font-size: .78rem; color: var(--ink-faint); direction: rtl; unicode-bidi: isolate; }
+.file-comment { font-size: .85rem; color: var(--ink-faint); }
 
 .file-meta { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
-.file-count { font-size: .72rem; color: var(--ink-faint); }
+.file-count { font-size: .78rem; color: var(--ink-faint); }
 .file-arrow { color: var(--ink-faint); transition: transform .25s ease, color .25s ease; }
 .file-row:hover .file-arrow { color: var(--red); transform: translateX(-3px); }
 [dir="rtl"] .file-row:hover .file-arrow { transform: translateX(3px) scaleX(-1); }
