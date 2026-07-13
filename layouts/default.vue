@@ -1,131 +1,87 @@
 <template>
-  <div class="min-h-screen bg-dark">
-    <!-- Navbar احترافي مع تأثير شفاف -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur-xl border-b border-gold/10 transition-all duration-300">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20">
-          <!-- Logo مع تأثير ذهبي -->
-          <NuxtLink to="/" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 gold-bg rounded-xl flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
-              D
-            </div>
-            <span class="text-2xl font-bold text-white">Dev<span class="gold-text">Pro</span></span>
+  <div class="site" dir="rtl" lang="ar">
+    <!-- ============ NAV — styled as an editor tab bar ============ -->
+    <header class="tabbar-wrap">
+      <div class="tabbar container">
+        <NuxtLink to="/" class="logo-tab">
+          <span class="traffic-lights">
+            <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
+          </span>
+          <span class="logo-text mono">ahmed<span class="accent-red">.dev</span></span>
+        </NuxtLink>
+
+        <nav class="tabs">
+          <NuxtLink
+            v-for="tab in tabs"
+            :key="tab.href"
+            :to="tab.href"
+            class="tab"
+            active-class="tab-active"
+          >
+            <span class="dot" :class="tab.dotClass"></span>
+            <span class="mono tab-file">{{ tab.file }}</span>
+            <span class="tab-label">{{ tab.label }}</span>
           </NuxtLink>
+        </nav>
 
-          <!-- روابط Navigation -->
-          <div class="hidden md:flex items-center gap-10">
-            <NuxtLink 
-              v-for="link in navLinks" 
-              :key="link.href"
-              :to="link.href" 
-              class="text-gray-400 hover:text-gold transition-all duration-300 relative group font-medium text-sm tracking-wide"
-            >
-              {{ link.label }}
-              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
-            </NuxtLink>
-          </div>
-
-          <!-- البحث والثيم -->
-          <div class="flex items-center gap-4">
-            <!-- شريط بحث أنيق -->
-            <div class="relative hidden sm:block">
-              <input 
-                type="text" 
-                placeholder="ابحث..." 
-                class="bg-dark-200/50 text-white text-sm rounded-full px-5 py-2.5 pr-12 border border-gold/10 focus:border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold/20 transition-all duration-300 w-44 focus:w-56 placeholder-gray-500"
-              />
-              <Icon name="ph:magnifying-glass" class="absolute left-4 top-1/2 -translate-y-1/2 text-gold/60 w-4 h-4" />
-            </div>
-            
-            <!-- زر تبديل الثيم مع تأثير -->
-            <button 
-              @click="toggleTheme" 
-              class="p-2.5 rounded-full bg-dark-200/50 border border-gold/10 hover:border-gold/30 transition-all duration-300 hover:scale-110"
-            >
-              <Icon :name="isDark ? 'ph:sun-bold' : 'ph:moon-bold'" class="w-5 h-5 text-gold" />
-            </button>
-          </div>
+        <div class="tab-actions">
+          <ThemeToggle />
         </div>
       </div>
-    </nav>
+    </header>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="pt-20">
+    <main>
       <slot />
     </main>
 
-    <!-- Footer احترافي -->
-    <footer class="bg-dark-100 border-t border-gold/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <!-- القسم الأول: Logo + وصف -->
-          <div class="space-y-4">
-            <NuxtLink to="/" class="flex items-center gap-3">
-              <div class="w-10 h-10 gold-bg rounded-xl flex items-center justify-center font-bold text-xl">
-                D
-              </div>
-              <span class="text-2xl font-bold text-white">Dev<span class="gold-text">Pro</span></span>
-            </NuxtLink>
-            <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-              أحول الأفكار إلى واقع رقمي بتقنيات حديثة وتصاميم احترافية.
-            </p>
-            <div class="flex gap-4 pt-2">
-              <a href="#" class="text-gray-500 hover:text-gold transition-all duration-300 hover:scale-110">
-                <Icon name="ph:github-logo" class="w-5 h-5" />
-              </a>
-              <a href="#" class="text-gray-500 hover:text-gold transition-all duration-300 hover:scale-110">
-                <Icon name="ph:linkedin-logo" class="w-5 h-5" />
-              </a>
-              <a href="#" class="text-gray-500 hover:text-gold transition-all duration-300 hover:scale-110">
-                <Icon name="ph:x-logo" class="w-5 h-5" />
-              </a>
-            </div>
+    <!-- ============ FOOTER — terminal panel ============ -->
+    <footer class="term-footer">
+      <div class="container term-grid">
+        <div class="term-col">
+          <div class="logo-tab" style="margin-bottom:1rem;">
+            <span class="traffic-lights">
+              <span class="tl-red"></span><span class="tl-amber"></span><span class="tl-green"></span>
+            </span>
+            <span class="logo-text mono">ahmed<span class="accent-red">.dev</span></span>
           </div>
-
-          <!-- الخدمات -->
-          <div>
-            <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-4 gold-text">الخدمات</h4>
-            <ul class="space-y-3">
-              <li v-for="item in footerServices" :key="item" class="text-gray-400 hover:text-gold transition-colors cursor-pointer text-sm">
-                {{ item }}
-              </li>
-            </ul>
-          </div>
-
-          <!-- روابط سريعة -->
-          <div>
-            <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-4 gold-text">روابط سريعة</h4>
-            <ul class="space-y-3">
-              <li v-for="item in footerLinks" :key="item" class="text-gray-400 hover:text-gold transition-colors cursor-pointer text-sm">
-                {{ item }}
-              </li>
-            </ul>
-          </div>
-
-          <!-- تواصل -->
-          <div>
-            <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-4 gold-text">تواصل</h4>
-            <p class="text-gray-400 text-sm mb-3">اشترك في النشرة البريدية</p>
-            <div class="flex">
-              <input 
-                type="email" 
-                placeholder="بريدك الإلكتروني" 
-                class="flex-1 bg-dark-200/50 text-white text-sm px-4 py-2.5 rounded-r-none rounded-l-lg border border-gold/10 focus:border-gold/50 focus:outline-none placeholder-gray-500"
-              />
-              <button class="gold-bg px-4 py-2.5 rounded-l-none rounded-r-lg text-sm font-semibold hover:bg-gold-dark transition-colors">
-                اشتراك
-              </button>
-            </div>
+          <p class="term-desc">
+            مطوّر full-stack، أبني الواجهة الخلفية بـ PHP وLaravel وLivewire،
+            والواجهة الأمامية بـ Vue وNuxt — من الفكرة إلى النشر.
+          </p>
+          <div class="socials">
+            <a href="#" aria-label="GitHub"><Icon name="ph:github-logo" /></a>
+            <a href="#" aria-label="LinkedIn"><Icon name="ph:linkedin-logo" /></a>
+            <a href="#" aria-label="X"><Icon name="ph:x-logo" /></a>
           </div>
         </div>
 
-        <!-- حقوق النشر -->
-        <div class="border-t border-gold/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-gray-500 text-sm">&copy; 2026 DevPro. جميع الحقوق محفوظة</p>
-          <div class="flex gap-6 text-sm text-gray-500">
-            <a href="#" class="hover:text-gold transition-colors">سياسة الخصوصية</a>
-            <a href="#" class="hover:text-gold transition-colors">شروط الاستخدام</a>
+        <div class="term-col">
+          <p class="mono term-heading">// services</p>
+          <ul class="term-list">
+            <li v-for="s in footerServices" :key="s.slug">
+              <NuxtLink :to="`/portfolio/${s.slug}`">{{ s.label }}</NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <div class="term-col">
+          <p class="mono term-heading">// run</p>
+          <div class="term-cmd-block mono">
+            <p><span class="accent-green">$</span> git clone contact@ahmed.dev</p>
+            <p class="term-output">Cloning into 'new-project'...</p>
+            <p class="term-output">done. <span class="caret"></span></p>
           </div>
+          <a href="mailto:dev@example.com" class="btn-cmd primary" style="margin-top:1rem;">
+            email --send
+          </a>
+        </div>
+      </div>
+
+      <div class="container term-bottom">
+        <p class="mono">© 2026 ahmed.dev — build 1.0.0</p>
+        <div class="term-bottom-links">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
         </div>
       </div>
     </footer>
@@ -133,20 +89,128 @@
 </template>
 
 <script setup>
-const colorMode = useColorMode()
-const isDark = computed(() => colorMode.preference === 'dark')
-
-const toggleTheme = () => {
-  colorMode.preference = isDark.value ? 'light' : 'dark'
-}
-
-const navLinks = [
-  { label: 'الرئيسية', href: '/' },
-  { label: 'الخدمات', href: '/#services' },
-  { label: 'الأسعار', href: '/#pricing' },
-  { label: 'تواصل', href: '/#contact' }
+const tabs = [
+  { label: 'الرئيسية', file: 'home.vue', href: '/', dotClass: 'dot-red' },
+  { label: 'المهارات', file: 'stack.json', href: '/#stack', dotClass: 'dot-green' },
+  { label: 'الخدمات', file: 'services.vue', href: '/#services', dotClass: 'dot-amber' },
+  { label: 'الأسعار', file: 'pricing.vue', href: '/#pricing', dotClass: 'dot-blue' },
+  { label: 'تواصل', file: 'contact.vue', href: '/#contact', dotClass: 'dot-red' },
 ]
 
-const footerServices = ['تطبيقات الويب', 'تطبيقات الموبايل', 'تصميم جرافيكي', 'دورات تدريبية']
-const footerLinks = ['عن المبرمج', 'المشاريع', 'المدونة', 'الأسئلة الشائعة']
+const footerServices = [
+  { slug: 'web-apps', label: 'تطبيقات الويب' },
+  { slug: 'mobile-apps', label: 'تطبيقات الموبايل' },
+  { slug: 'graphic-design', label: 'التصميم الجرافيكي' },
+  { slug: 'courses', label: 'الدورات التدريبية' },
+]
 </script>
+
+<style scoped>
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+
+.tabbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper-alt);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+}
+.tabbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 64px;
+}
+.logo-tab { display: inline-flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+.logo-text { font-size: 1.05rem; font-weight: 700; }
+
+.tabs {
+  display: none;
+  flex: 1;
+  overflow-x: auto;
+  gap: .25rem;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 900px) { .tabs { display: flex; } }
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .9rem;
+  border-radius: 8px 8px 0 0;
+  color: var(--ink-soft);
+  font-size: .88rem;
+  border-bottom: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); background: var(--paper); }
+.tab-active { color: var(--ink); border-color: var(--red); font-weight: 600; }
+.tab-file { font-size: .74rem; opacity: .65; }
+
+.dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.dot-red { background: var(--red); }
+.dot-green { background: var(--green); }
+.dot-amber { background: var(--amber); }
+.dot-blue { background: var(--blue); }
+
+.tab-actions { display: flex; align-items: center; gap: .75rem; margin-inline-start: auto; }
+
+/* footer */
+.term-footer {
+  margin-top: 6rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4rem 0 1.5rem;
+}
+html.dark .term-footer { background: var(--paper-raised); border-top: 1px solid var(--line); }
+
+.term-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 768px) { .term-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+
+.term-desc { color: rgba(238,243,236,.65); font-size: .92rem; max-width: 30ch; line-height: 1.8; }
+html.dark .term-desc { color: var(--ink-soft); }
+
+.socials { display: flex; gap: 1rem; margin-top: 1.25rem; font-size: 1.2rem; }
+.socials a { color: rgba(238,243,236,.55); transition: color .2s, transform .2s; }
+.socials a:hover { color: var(--green); transform: translateY(-2px); }
+
+.term-heading { font-size: .78rem; color: var(--green); margin-bottom: 1rem; letter-spacing: .03em; }
+.term-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .65rem; }
+.term-list a { color: rgba(238,243,236,.75); font-size: .92rem; transition: color .2s; }
+.term-list a:hover { color: var(--red); }
+html.dark .term-list a { color: var(--ink-soft); }
+
+.term-cmd-block {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: .78rem;
+  line-height: 1.9;
+}
+.term-output { color: rgba(238,243,236,.5); }
+
+.term-bottom {
+  border-top: 1px solid rgba(238,243,236,.14);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .82rem;
+  color: rgba(238,243,236,.55);
+}
+html.dark .term-bottom { border-color: var(--line); color: var(--ink-faint); }
+.term-bottom-links { display: flex; gap: 1.5rem; }
+.term-bottom-links a:hover { color: var(--green); }
+</style>
