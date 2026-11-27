@@ -1,9 +1,14 @@
+const useActiveSectionState = () => useState<string>('active-section', () => '')
+
+/** Read-only id of the home-page section currently in view ('' elsewhere). */
+export const useActiveSection = () => readonly(useActiveSectionState())
+
 /**
- * Tracks which of the given page sections is currently in view,
- * so the header can highlight the matching nav link.
+ * Observes the given sections while the calling page is mounted and
+ * publishes the one in view, so the header can highlight its nav link.
  */
-export function useActiveSection(sectionIds: string[]) {
-  const active = ref(sectionIds[0] ?? '')
+export function useTrackSections(sectionIds: string[]) {
+  const active = useActiveSectionState()
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
@@ -22,7 +27,8 @@ export function useActiveSection(sectionIds: string[]) {
     }
   })
 
-  onBeforeUnmount(() => observer?.disconnect())
-
-  return readonly(active)
+  onBeforeUnmount(() => {
+    observer?.disconnect()
+    active.value = ''
+  })
 }
