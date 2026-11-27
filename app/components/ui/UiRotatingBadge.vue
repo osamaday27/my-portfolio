@@ -48,8 +48,12 @@ const pathId = useId()
   animation: spin 14s linear infinite;
 }
 
+/* textPath breaks with RTL text in Chromium, so the ring is always laid out LTR. */
 .badge__ring text {
+  direction: ltr;
+  unicode-bidi: bidi-override;
   fill: currentColor;
+  letter-spacing: 0.08em;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 600;

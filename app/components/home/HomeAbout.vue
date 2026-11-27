@@ -54,6 +54,7 @@ const highlights = ['Full-Stack', 'Laravel', 'Vue & Nuxt', 'كود نظيف']
   padding-block: clamp(4rem, 9vw, 7rem);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
+  overflow-x: clip;
 }
 
 .about__inner {

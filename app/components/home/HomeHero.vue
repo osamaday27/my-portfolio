@@ -22,7 +22,7 @@ const [mainStat, ...otherStats] = profile.stats
         <UiRotatingBadge
           class="hero__rotating"
           to="#contact"
-          text="متاح للعمل • تواصل معي الآن • "
+          text="HIRE ME • AVAILABLE FOR WORK • "
         />
       </div>
       <p class="hero__role" v-reveal="140">{{ profile.role }}</p>
@@ -127,7 +127,7 @@ const [mainStat, ...otherStats] = profile.stats
 }
 
 .hero__title {
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-size: clamp(2.1rem, 8vw, 5.5rem);
   font-weight: 800;
   line-height: 1.15;
 }
