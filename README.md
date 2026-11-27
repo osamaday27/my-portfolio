@@ -1,53 +1,51 @@
-# DevPro — إعادة تصميم "Code Editor"
+# Ahmed Amasha — Portfolio
 
-## الفكرة
-كل الموقع مصمم كأنه محرر أكواد (IDE): شريط تبويبات بدل الناف بار العادي،
-نافذة كود بها traffic-lights، فجوة أرقام أسطر جانبية، ومهاراتك معروضة كملف
-`stack.json` حقيقي بدل أيقونات عادية. الوضع الداكن (Dark IDE) هو الافتراضي،
-والفاتح (Light IDE) اختياري بنفس الألوان لكن أفتح.
+موقع شخصي (عربي RTL) مبني بـ **Nuxt 4 + TypeScript**، بهوية بصرية:
+خلفية كريمي `#f2efe6` · أسود `#161616` · برتقالي `#fba919`.
 
-## الألوان مأخوذة من الستاك نفسه
-- أحمر Laravel `#ff2d20`
-- أخضر Nuxt `#00c46f` (فاتح) / `#00dc82` (داكن)
-- كهرماني "تعليق كود" `#c98420`
-- أزرق SQL `#2f6fb3`
+## التشغيل
 
-## الخطوط
-Amiri (عربي، للعناوين الكبيرة) + IBM Plex Sans Arabic (عربي، للنصوص) +
-JetBrains Mono (لاتيني، للأكواد والوسوم — تبقى دائماً LTR داخل الصفحة RTL).
-
-## الملفات
-```
-assets/css/main.css        التوكنز، الخطوط، الأنيميشن
-layouts/default.vue        شريط التبويبات + الفوتر الطرفي
-components/ThemeToggle.vue زر تبديل الوضع (فاتح افتراضي)
-components/SkillStack.vue  عنصر التمييز: مهاراتك كملف stack.json
-components/ServiceRow.vue  صف خدمة بأسلوب مستكشف الملفات
-components/PricingBoard.vue أسعار منفصلة لكل خدمة (تبويبات)
-pages/index.vue            الصفحة الرئيسية كاملة
-pages/portfolio/[slug].vue معرض أعمال ديناميكي لكل خدمة + Lightbox
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # بناء للإنتاج
+npm run generate   # موقع ثابت (static)
+npx nuxi typecheck # فحص الأنواع
 ```
 
-## خطوات التركيب
-1. انسخ الملفات فوق نفس المسارات في مشروع Nuxt الحالي.
-2. تأكد أن عندك هذه الموديولات في `nuxt.config.ts`:
-   ```ts
-   modules: ['@nuxtjs/color-mode', 'nuxt-icon'],
-   colorMode: { preference: 'dark', fallback: 'dark', classSuffix: '' }
-   ```
-   `classSuffix: ''` مهم — الـ CSS يعتمد على `html.dark` و`html.light` مباشرة.
-   الوضع الداكن هو الافتراضي (`preference: 'dark'`) والفاتح بيتفعّل بس لما المستخدم يضغط زر التبديل.
-3. أضف `assets/css/main.css` في `css: ['~/assets/css/main.css']` داخل `nuxt.config.ts`.
-4. استبدل `/1.png` بصورتك الشخصية (نفس المسار المستخدم في نسختك الأصلية).
-5. `app.vue` لازم يستخدم `<NuxtLayout><NuxtPage /></NuxtLayout>` عشان الـ layout يشتغل.
+## هيكل المشروع
 
-## معرض الأعمال
-الرابط `/portfolio/web-apps` أو `/portfolio/mobile-apps` أو `/portfolio/graphic-design`
-أو `/portfolio/courses` — كل قسم من الصفحة الرئيسية (services) بيودي مباشرة لمعرض
-خاص بيه. معرض تطبيقات الويب فيه أكبر عدد مشاريع لأنه الأهم بالنسبة لك.
-الصور حالياً placeholders من picsum.photos — استبدلها بصور مشاريعك الحقيقية.
+```
+app/
+├─ data/            ← كل المحتوى هنا (عدّل النصوص بدون لمس المكونات)
+│  ├─ profile.ts    الاسم، النبذة، الإحصائيات، روابط التواصل، القائمة
+│  ├─ services.ts   الخدمات + مشاريع معرض كل خدمة
+│  ├─ pricing.ts    باقات الأسعار لكل خدمة
+│  └─ skills.ts     المهارات مقسمة لمجموعات
+├─ types/           أنواع TypeScript للبيانات
+├─ components/
+│  ├─ ui/           مكونات عامة: UiButton, UiChip, UiSectionHeading, UiMarquee, UiRotatingBadge, UiThemeToggle
+│  ├─ layout/       LayoutHeader, LayoutFooter
+│  ├─ home/         أقسام الصفحة الرئيسية (Hero, Services, About, Skills, Pricing, Contact)
+│  └─ portfolio/    PortfolioCard, PortfolioLightbox
+├─ composables/
+│  ├─ useActiveSection.ts   تمييز رابط القسم الظاهر في الهيدر
+│  └─ useContactForm.ts     حالة وتحقق نموذج التواصل (يفتح البريد برسالة جاهزة)
+├─ plugins/reveal.ts        directive ‏v-reveal لأنيميشن الظهور عند التمرير
+├─ utils/format.ts          formatPrice, padIndex
+├─ assets/css/main.css      design tokens + الأساسيات
+├─ pages/index.vue          الصفحة الرئيسية
+├─ pages/portfolio/[slug].vue  معرض أعمال كل خدمة (slug غير موجود ← 404)
+└─ error.vue                صفحة الأخطاء
+```
 
-## Responsive
-مبني على 3 نقاط توقف: موبايل (افتراضي)، تابلت `640px`/`768px`، ديسكتوب `1024px`+.
-شريط التبويبات نفسه يختفي تحت `900px` ويعتمد على القائمة السفلية بدلاً منه — لو
-حابب قائمة هامبرغر كاملة للموبايل قولّي أضيفها.
+## قبل النشر
+
+- `app/data/profile.ts`: ضع بريدك الحقيقي، رقم واتساب (`whatsapp`)، وروابط حساباتك.
+- `app/data/services.ts`: استبدل صور `picsum.photos` بصور مشاريعك، وأضف `url` لأي مشروع منشور.
+- `public/1.png`: صورتك الشخصية.
+
+## الوضع الداكن
+
+الوضع الفاتح (الكريمي) هو الافتراضي، والداكن متاح من زر القمر في الهيدر.
+الألوان كلها CSS variables في `main.css` (`:root` و `html.dark`).
