@@ -12,7 +12,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       (entries, obs) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
-          entry.target.classList.add('is-revealed')
+          (entry.target as HTMLElement).dataset.revealed = ''
           obs.unobserve(entry.target)
         }
       },
