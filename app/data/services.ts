@@ -1,7 +1,5 @@
 import type { Service } from '~/types'
 
-const placeholder = (seed: string) => `https://picsum.photos/seed/${seed}/900/675`
-
 export const services: Service[] = [
   {
     slug: 'web-apps',
@@ -14,12 +12,12 @@ export const services: Service[] = [
       'مشاريع حقيقية مبنية بلارافيل وLivewire في الخلفية، وVue أو Nuxt في الواجهة — من لوحات التحكم إلى منصات SaaS الكاملة.',
     tech: ['Laravel', 'Livewire', 'Nuxt', 'Vue', 'MySQL', 'REST API'],
     projects: [
-      { title: 'نظام إدارة مطاعم', description: 'لوحة تحكم متكاملة لإدارة الطلبات والمخزون في الوقت الفعلي.', tags: ['Laravel', 'Livewire', 'MySQL'], image: placeholder('webapp1') },
-      { title: 'منصة حجوزات SaaS', description: 'نظام حجز متعدد المستأجرين مع فوترة تلقائية.', tags: ['Nuxt', 'Laravel API', 'Stripe'], image: placeholder('webapp2') },
-      { title: 'لوحة تحكم تحليلات', description: 'رسوم بيانية حيّة لأداء المبيعات مع تصفية متقدمة.', tags: ['Vue', 'Chart.js', 'Livewire'], image: placeholder('webapp3') },
-      { title: 'متجر إلكتروني مخصص', description: 'متجر كامل مع سلة، دفع إلكتروني، وإدارة منتجات.', tags: ['Laravel', 'Nuxt', 'MySQL'], image: placeholder('webapp4') },
-      { title: 'نظام إدارة عيادات', description: 'حجز مواعيد وملفات مرضى وتقارير طبية آمنة.', tags: ['Livewire', 'PHP', 'SQL'], image: placeholder('webapp5') },
-      { title: 'منصة تعليمية تفاعلية', description: 'دورات فيديو، اختبارات، وتتبع تقدم الطلاب.', tags: ['Vue', 'Laravel', 'API'], image: placeholder('webapp6') },
+      { title: 'نظام إدارة مطاعم', description: 'لوحة تحكم متكاملة لإدارة الطلبات والمخزون في الوقت الفعلي.', tags: ['Laravel', 'Livewire', 'MySQL'], image: '/images/services/web-apps/restaurant-system.webp' },
+      { title: 'منصة حجوزات SaaS', description: 'نظام حجز متعدد المستأجرين مع فوترة تلقائية.', tags: ['Nuxt', 'Laravel API', 'Stripe'], image: '/images/services/web-apps/booking-saas.webp' },
+      { title: 'لوحة تحكم تحليلات', description: 'رسوم بيانية حيّة لأداء المبيعات مع تصفية متقدمة.', tags: ['Vue', 'Chart.js', 'Livewire'], image: '/images/services/web-apps/analytics-dashboard.webp' },
+      { title: 'متجر إلكتروني مخصص', description: 'متجر كامل مع سلة، دفع إلكتروني، وإدارة منتجات.', tags: ['Laravel', 'Nuxt', 'MySQL'], image: '/images/services/web-apps/custom-store.webp' },
+      { title: 'نظام إدارة عيادات', description: 'حجز مواعيد وملفات مرضى وتقارير طبية آمنة.', tags: ['Livewire', 'PHP', 'SQL'], image: '/images/services/web-apps/clinic-system.webp' },
+      { title: 'منصة تعليمية تفاعلية', description: 'دورات فيديو، اختبارات، وتتبع تقدم الطلاب.', tags: ['Vue', 'Laravel', 'API'], image: '/images/services/web-apps/learning-platform.webp' },
     ],
   },
   {
@@ -33,10 +31,10 @@ export const services: Service[] = [
       'تطبيقات هجينة سريعة تعمل بواجهة واحدة على iOS وAndroid، مربوطة بخلفية Laravel API.',
     tech: ['Flutter', 'Laravel API', 'Firebase', 'REST'],
     projects: [
-      { title: 'تطبيق توصيل طلبات', description: 'تتبع مباشر للطلبات مع إشعارات فورية.', tags: ['Flutter', 'Laravel API'], image: placeholder('mobile1') },
-      { title: 'تطبيق لياقة بدنية', description: 'خطط تمارين مخصصة مع تتبع تقدم يومي.', tags: ['Flutter', 'Firebase'], image: placeholder('mobile2') },
-      { title: 'تطبيق حجز مواعيد', description: 'حجز وإدارة مواعيد من الهاتف مباشرة.', tags: ['Flutter', 'REST API'], image: placeholder('mobile3') },
-      { title: 'تطبيق محفظة رقمية', description: 'تحويلات آمنة وسجل معاملات تفصيلي.', tags: ['Flutter', 'Laravel'], image: placeholder('mobile4') },
+      { title: 'تطبيق توصيل طلبات', description: 'تتبع مباشر للطلبات مع إشعارات فورية.', tags: ['Flutter', 'Laravel API'], image: '/images/services/mobile-apps/delivery-app.webp' },
+      { title: 'تطبيق لياقة بدنية', description: 'خطط تمارين مخصصة مع تتبع تقدم يومي.', tags: ['Flutter', 'Firebase'], image: '/images/services/mobile-apps/fitness-app.webp' },
+      { title: 'تطبيق حجز مواعيد', description: 'حجز وإدارة مواعيد من الهاتف مباشرة.', tags: ['Flutter', 'REST API'], image: '/images/services/mobile-apps/appointments-app.webp' },
+      { title: 'تطبيق محفظة رقمية', description: 'تحويلات آمنة وسجل معاملات تفصيلي.', tags: ['Flutter', 'Laravel'], image: '/images/services/mobile-apps/wallet-app.webp' },
     ],
   },
   {
@@ -50,9 +48,9 @@ export const services: Service[] = [
       'هويات بصرية وواجهات مستخدم جاهزة للتطوير مباشرة — مصممة لتسلّم للمطوّر بلا مفاجآت.',
     tech: ['Figma', 'Illustrator', 'Design Systems'],
     projects: [
-      { title: 'هوية بصرية لمقهى', description: 'شعار، ألوان، وقوالب سوشيال ميديا متكاملة.', tags: ['Branding', 'Figma'], image: placeholder('design1') },
-      { title: 'UI Kit لتطبيق بنكي', description: 'نظام تصميم كامل بمكونات جاهزة للتطوير.', tags: ['UI/UX', 'Design System'], image: placeholder('design2') },
-      { title: 'شعار شركة تقنية ناشئة', description: 'هوية بصرية عصرية تعكس طابع الابتكار.', tags: ['Logo', 'Branding'], image: placeholder('design3') },
+      { title: 'هوية بصرية لمقهى', description: 'شعار، ألوان، وقوالب سوشيال ميديا متكاملة.', tags: ['Branding', 'Figma'], image: '/images/services/graphic-design/cafe-branding.webp' },
+      { title: 'UI Kit لتطبيق بنكي', description: 'نظام تصميم كامل بمكونات جاهزة للتطوير.', tags: ['UI/UX', 'Design System'], image: '/images/services/graphic-design/banking-ui-kit.webp' },
+      { title: 'شعار شركة تقنية ناشئة', description: 'هوية بصرية عصرية تعكس طابع الابتكار.', tags: ['Logo', 'Branding'], image: '/images/services/graphic-design/startup-logo.webp' },
     ],
   },
   {
@@ -66,9 +64,9 @@ export const services: Service[] = [
       'مسارات تعليمية عملية من الصفر حتى الاحتراف في Laravel وVue، بمشاريع حقيقية لا نظرية فقط.',
     tech: ['Laravel', 'Vue', 'Livewire', 'Git'],
     projects: [
-      { title: 'مسار Laravel من الصفر', description: '30 ساعة فيديو + 4 مشاريع تطبيقية كاملة.', tags: ['Laravel', 'PHP'], image: placeholder('course1') },
-      { title: 'احتراف Vue وNuxt', description: 'بناء تطبيقات SPA وSSR حقيقية خطوة بخطوة.', tags: ['Vue', 'Nuxt'], image: placeholder('course2') },
-      { title: 'Livewire للمحترفين', description: 'واجهات تفاعلية بدون كتابة API منفصلة.', tags: ['Livewire', 'Laravel'], image: placeholder('course3') },
+      { title: 'مسار Laravel من الصفر', description: '30 ساعة فيديو + 4 مشاريع تطبيقية كاملة.', tags: ['Laravel', 'PHP'], image: '/images/services/courses/laravel-path.webp' },
+      { title: 'احتراف Vue وNuxt', description: 'بناء تطبيقات SPA وSSR حقيقية خطوة بخطوة.', tags: ['Vue', 'Nuxt'], image: '/images/services/courses/vue-nuxt.webp' },
+      { title: 'Livewire للمحترفين', description: 'واجهات تفاعلية بدون كتابة API منفصلة.', tags: ['Livewire', 'Laravel'], image: '/images/services/courses/livewire-pro.webp' },
     ],
   },
 ]
