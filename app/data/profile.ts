@@ -13,8 +13,8 @@ export const profile: Profile = {
     'أختار الأداة المناسبة للمشكلة لا الأكثر رواجاً، وأكتب كوداً نظيفاً يسهل على أي فريق أن يكمل عليه من بعدي.',
   ],
   photo: '/1.png',
-  email: 'dev@example.com',
-  whatsapp: '201000000000',
+  email: 'osamaday27@gmail.com',
+  whatsapp: '201090718857',
   responseTime: 'خلال 24 ساعة',
   stats: [
     { value: '+5', label: 'سنوات خبرة' },
@@ -22,10 +22,8 @@ export const profile: Profile = {
     { value: '+30', label: 'عميل سعيد' },
   ],
   socials: [
-    { label: 'GitHub', icon: 'ph:github-logo-bold', href: 'https://github.com/' },
-    { label: 'LinkedIn', icon: 'ph:linkedin-logo-bold', href: 'https://linkedin.com/' },
-    { label: 'X', icon: 'ph:x-logo-bold', href: 'https://x.com/' },
-    { label: 'Behance', icon: 'ph:behance-logo-bold', href: 'https://behance.net/' },
+    { label: 'GitHub', icon: 'ph:github-logo-bold', href: 'https://github.com/osamaday27' },
+    { label: 'LinkedIn', icon: 'ph:linkedin-logo-bold', href: 'https://www.linkedin.com/in/ahmed-amasha-349a41405/' },
   ],
 }
 
